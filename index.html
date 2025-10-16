@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="author" content="Sumett Ampornsak" />
+    <meta
+      name="description"
+      content="GCD Calculator V.2 ระบบคำนวณ ห.ร.ม. รองรับการคำนวนชนิดแบบ 2, 3 และ 4 ตัวเลข พร้อมแสดงวิธีทำอย่างละเอียด ของ Sumett Ampornsak"
+    />
+    <meta
+      name="keywords"
+      content="HTML, CSS, JavaScript, AdminLTE, Bootstrap, Google Font, Animate.css, AOS, SweetAlert2, SumettAmpornsak, GCD-Calculator V.2, Calculator, AppCenter"
+    />
+
+    <!-- OG / Twitter -->
+    <meta property="og:title" content="by Sumett Ampornsak" />
+    <meta
+      property="og:description"
+      content="GCD Calculator V.2 ระบบคำนวณ ห.ร.ม. รองรับการคำนวนชนิดแบบ 2, 3 และ 4 ตัวเลข พร้อมแสดงวิธีทำอย่างละเอียด ของ Sumett Ampornsak"
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:title" content="by Sumett Ampornsak" />
+    <meta
+      name="twitter:description"
+      content="GCD Calculator V.2 ระบบคำนวณ ห.ร.ม. รองรับการคำนวนชนิดแบบ 2, 3 และ 4 ตัวเลข พร้อมแสดงวิธีทำอย่างละเอียด ของ Sumett Ampornsak"
+    />
+
+    <link
+      rel="icon"
+      href="https://i.ibb.co/wNFk9PZw/GCD-Calculator-V2.png"
+      type="image/x-icon"
+    />
+
+    <title>GCD Calculator | V.2</title>
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Google Fonts - ฟอนต์ภาษาไทย -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500&family=Prompt:wght@300;400;500&family=Itim:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <!-- SweetAlert2 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css"
+      rel="stylesheet"
+    />
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css"
+    />
+
+    <style>
+      :root {
+        --primary-color: #4da6ff;
+        --secondary-color: #e6f2ff;
+        --accent-color: #007bff;
+        --light-color: #f8f9fa;
+        --dark-color: #343a40;
+        --font-family: "Kanit", sans-serif;
+        --font-size: 16px;
+        --theme: "light";
+      }
+
+      [data-theme="dark"] {
+        --light-color: #121212;
+        --dark-color: #f8f9fa;
+      }
+
+      body {
+        font-family: var(--font-family);
+        font-size: var(--font-size);
+        background-color: var(--light-color);
+        color: var(--dark-color);
+        transition: all 0.3s ease;
+      }
+
+      .navbar,
+      .card-header,
+      .btn-primary {
+        background-color: var(--primary-color) !important;
+        border-color: var(--primary-color) !important;
+      }
+
+      .card-body {
+        background-color: var(--secondary-color);
+      }
+
+      .step-box {
+        background-color: rgba(255, 255, 255, 0.7);
+        border-radius: 8px;
+        padding: 15px;
+        margin-bottom: 10px;
+        border-left: 4px solid var(--primary-color);
+      }
+
+      .theme-dark .step-box {
+        background-color: #000000;
+      }
+
+      .number-input {
+        width: 100%;
+        text-align: center;
+      }
+
+      .settings-panel {
+        position: fixed;
+        top: 0;
+        right: -350px;
+        width: 350px;
+        height: 100vh;
+        background-color: var(--light-color);
+        box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+        padding: 20px;
+        transition: right 0.3s ease;
+        z-index: 1050;
+        overflow-y: auto;
+      }
+
+      .settings-panel.open {
+        right: 0;
+      }
+
+      .settings-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: 1040;
+        display: none;
+      }
+
+      .settings-overlay.show {
+        display: block;
+      }
+
+      .theme-light {
+        background-color: #f8f9fa;
+        color: #343a40;
+      }
+
+      .theme-dark {
+        background-color: #121212;
+        color: #f8f9fa;
+      }
+
+      .theme-dark .card {
+        background-color: #1e1e1e;
+        color: #f8f9fa;
+      }
+
+      .theme-dark .card-body {
+        background-color: #000000;
+      }
+
+      .theme-dark .form-control,
+      .theme-dark .form-select {
+        background-color: #2d2d2d;
+        color: #f8f9fa;
+        border-color: #444;
+      }
+
+      .settings-btn {
+        background: none;
+        border: none;
+        color: white;
+        font-size: 1.2rem;
+        cursor: pointer;
+        padding: 5px 10px;
+        border-radius: 5px;
+        transition: background-color 0.3s;
+      }
+
+      .settings-btn:hover {
+        background-color: rgba(255, 255, 255, 0.2);
+      }
+
+      .gcd-badge {
+        background-color: var(--primary-color);
+        color: white;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 0.9rem;
+      }
+
+      .color-option {
+        border: 2px solid transparent;
+        transition: all 0.2s ease;
+        font-family: "Kanit", sans-serif;
+        font-weight: 500;
+      }
+
+      .color-option:hover {
+        transform: scale(1.05);
+      }
+
+      .color-option.active {
+        box-shadow: 0 0 10px rgb(0, 0, 0);
+        font-weight: 700;
+      }
+
+      /* ทำให้ขอบแต่ละปุ่มเป็นสีเดียวกับ data-color */
+      .color-option[data-color="#4da6ff"] {
+        border-color: #4da6ff;
+        color: #4da6ff;
+      }
+
+      .color-option[data-color="#36b9cc"] {
+        border-color: #36b9cc;
+        color: #36b9cc;
+      }
+
+      .color-option[data-color="#4e73df"] {
+        border-color: #4e73df;
+        color: #4e73df;
+      }
+
+      .color-option[data-color="#1e90ff"] {
+        border-color: #1e90ff;
+        color: #1e90ff;
+      }
+
+      .color-option[data-color="#1cc88a"] {
+        border-color: #1cc88a;
+        color: #1cc88a;
+      }
+
+      .color-option[data-color="#2ecc71"] {
+        border-color: #2ecc71;
+        color: #2ecc71;
+      }
+
+      .color-option[data-color="#27ae60"] {
+        border-color: #27ae60;
+        color: #27ae60;
+      }
+
+      .color-option[data-color="#f6c23e"] {
+        border-color: #f6c23e;
+        color: #f6c23e;
+      }
+
+      .color-option[data-color="#f39c12"] {
+        border-color: #f39c12;
+        color: #f39c12;
+      }
+
+      .color-option[data-color="#ffa500"] {
+        border-color: #ffa500;
+        color: #ffa500;
+      }
+
+      .color-option[data-color="#e74c3c"] {
+        border-color: #e74c3c;
+        color: #e74c3c;
+      }
+
+      .color-option[data-color="#ff69b4"] {
+        border-color: #ff69b4;
+        color: #ff69b4;
+      }
+
+      .color-option[data-color="#dc143c"] {
+        border-color: #dc143c;
+        color: #dc143c;
+      }
+
+      .color-option[data-color="#9b59b6"] {
+        border-color: #9b59b6;
+        color: #9b59b6;
+      }
+
+      .color-option[data-color="#6a5acd"] {
+        border-color: #6a5acd;
+        color: #6a5acd;
+      }
+
+      .color-option[data-color="#8e44ad"] {
+        border-color: #8e44ad;
+        color: #8e44ad;
+      }
+    </style>
+  </head>
+
+  <body class="theme-light">
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark shadow-sm">
+      <div class="container">
+        <a class="navbar-brand fw-bold d-flex align-items-center" href="#">
+          <img
+            src="https://i.ibb.co/wNFk9PZw/GCD-Calculator-V2.png"
+            alt="GCD-Calculator-V2.png"
+            width="50px"
+            height="50px"
+          />
+          <h1 style="margin-left: 10px">GCD Calculator V.2</h1>
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <button class="settings-btn" id="settingsBtn">
+                <i class="bi bi-gear-fill me-1"></i> ตั้งค่า
+              </button>
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link"
+                href="https://sumettampornsak.vercel.app"
+                target="_blank"
+              >
+                APP CENTER
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container my-5">
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <div class="text-center mb-5" data-aos="fade-up">
+            <h1 class="display-4 fw-bold text-primary mb-3">
+              GCD Calculator V.2
+            </h1>
+            <p class="lead">
+              ระบบคำนวณ ห.ร.ม. (ตัวหารร่วมมาก) พร้อมแสดงวิธีทำอย่างละเอียด
+            </p>
+            <span class="gcd-badge"
+              >รองรับการคำนวนชนิดแบบ 2, 3 และ 4 ตัวเลข</span
+            >
+          </div>
+
+          <!-- Calculator Card -->
+          <div
+            class="card shadow-lg border-0 mb-5"
+            data-aos="fade-up"
+            data-aos-delay="100"
+          >
+            <div class="card-header text-white py-3">
+              <h3 class="card-title mb-0">
+                <i class="bi bi-calculator me-2"></i> กรอกตัวเลข
+              </h3>
+            </div>
+            <div class="card-body p-4">
+              <div class="row mb-4">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label fw-bold"
+                    >จำนวนตัวเลขที่ต้องการคำนวณ</label
+                  >
+                  <select class="form-select" id="numberCount">
+                    <option value="2">2 ตัว</option>
+                    <option value="3">3 ตัว</option>
+                    <option value="4">4 ตัว</option>
+                  </select>
+                </div>
+                <div class="col-md-6 d-flex align-items-end mb-3">
+                  <button class="btn btn-primary w-100 py-2" id="calculateBtn">
+                    <i class="bi bi-calculator me-2"></i> คำนวณห.ร.ม.
+                  </button>
+                </div>
+              </div>
+
+              <!-- Number Inputs -->
+              <div class="row mb-4" id="numberInputs">
+                <!-- Dynamic inputs will be inserted here -->
+              </div>
+
+              <!-- Result Section -->
+              <div id="resultSection" class="d-none" data-aos="fade-up">
+                <hr />
+                <h4 class="text-primary mb-3">ผลลัพธ์</h4>
+                <div class="alert alert-success">
+                  <h5 class="alert-heading">
+                    ห.ร.ม. คือ :
+                    <span id="gcdResult" class="fw-bold fs-4"></span>
+                  </h5>
+                </div>
+
+                <h5 class="text-primary mb-3">วิธีทำ</h5>
+                <div id="stepsContainer">
+                  <!-- Steps will be inserted here -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Information Card -->
+          <div
+            class="card shadow-sm border-0"
+            data-aos="fade-up"
+            data-aos-delay="200"
+          >
+            <div class="card-header bg-light py-3">
+              <h4 class="card-title mb-0">
+                <i class="bi bi-info-circle me-2"></i> เกี่ยวกับห.ร.ม.
+              </h4>
+            </div>
+            <div class="card-body">
+              <p>
+                <strong>ห.ร.ม. (ตัวหารร่วมมาก)</strong> คือ
+                ตัวหารร่วมที่มีค่ามากที่สุดของจำนวนนับตั้งแต่สองจำนวนขึ้นไป
+              </p>
+              <p>วิธีการหา ห.ร.ม. มีหลายวิธี เช่น</p>
+              <ul>
+                <li>
+                  <strong>การแยกตัวประกอบ</strong> -
+                  แยกตัวประกอบของแต่ละจำนวนแล้วนำตัวประกอบร่วมที่มีกำลังต่ำที่สุดมาคูณกัน
+                </li>
+                <li>
+                  <strong>การหารสั้น</strong> -
+                  หารตัวเลขทั้งหมดด้วยตัวประกอบเฉพาะจนไม่สามารถหารต่อได้
+                  แล้วนำตัวหารทั้งหมดมาคูณกัน
+                </li>
+                <li>
+                  <strong>ขั้นตอนวิธีแบบยุคลิด</strong> -
+                  ใช้หลักการหารจนกว่าจะได้เศษเป็น 0
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings Panel -->
+    <div class="settings-overlay" id="settingsOverlay"></div>
+    <div class="settings-panel" id="settingsPanel">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4 class="mb-0"><i class="bi bi-sliders me-2"></i> การตั้งค่า</h4>
+        <button type="button" class="btn-close" id="closeSettings"></button>
+      </div>
+
+      <div class="mb-4">
+        <h5 class="mb-3"><i class="bi bi-palette me-2"></i> โหมด</h5>
+        <div class="form-check mb-2">
+          <input
+            class="form-check-input"
+            type="radio"
+            name="theme"
+            id="lightTheme"
+            value="light"
+            checked
+          />
+          <label class="form-check-label" for="lightTheme">
+            <i class="bi bi-sun me-1"></i> ธีมสว่าง
+          </label>
+        </div>
+        <div class="form-check">
+          <input
+            class="form-check-input"
+            type="radio"
+            name="theme"
+            id="darkTheme"
+            value="dark"
+          />
+          <label class="form-check-label" for="darkTheme">
+            <i class="bi bi-moon me-1"></i> ธีมมืด
+          </label>
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <h5 class="mb-3"><i class="bi bi-fonts me-2"></i> รูปแบบฟอนต์</h5>
+        <select class="form-select" id="fontFamily">
+          <option value="'Kanit', sans-serif">Kanit (ไทย)</option>
+          <option value="'Prompt', sans-serif">Prompt (ไทย)</option>
+          <option value="'Itim', sans-serif">Itim (ไทย)</option>
+        </select>
+      </div>
+
+      <div class="mb-4">
+        <h5 class="mb-3"><i class="bi bi-text-left me-2"></i> ขนาดฟอนต์</h5>
+        <select class="form-select" id="fontSize">
+          <option value="12px">เล็กมาก(12px)</option>
+          <option value="16px">เล็ก (16px)</option>
+          <option value="18px" selected>ปกติ (18px)</option>
+          <option value="20px">ใหญ่ (20px)</option>
+          <option value="30px">ใหญ่มาก (30px)</option>
+        </select>
+      </div>
+
+      <div class="mb-4">
+        <h5 class="mb-3"><i class="bi bi-paint-bucket me-2"></i> ธีมสีหลัก</h5>
+
+        <div
+          class="d-grid gap-2"
+          style="grid-template-columns: repeat(auto-fill, minmax(100px, 1fr))"
+        >
+          <!-- สีฟ้า -->
+          <button class="btn btn-sm active color-option" data-color="#4da6ff">
+            ฟ้าอ่อน
+          </button>
+          <button class="btn btn-sm color-option" data-color="#36b9cc">
+            ฟ้าคราม
+          </button>
+          <button class="btn btn-sm color-option" data-color="#4e73df">
+            น้ำเงิน
+          </button>
+          <button class="btn btn-sm color-option" data-color="#1e90ff">
+            ฟ้าสด
+          </button>
+
+          <!-- สีเขียว -->
+          <button class="btn btn-sm color-option" data-color="#1cc88a">
+            เขียว
+          </button>
+          <button class="btn btn-sm color-option" data-color="#2ecc71">
+            เขียวมรกต
+          </button>
+          <button class="btn btn-sm color-option" data-color="#27ae60">
+            เขียวป่า
+          </button>
+
+          <!-- สีเหลืองและส้ม -->
+          <button class="btn btn-sm color-option" data-color="#f6c23e">
+            เหลือง
+          </button>
+          <button class="btn btn-sm color-option" data-color="#f39c12">
+            ส้ม
+          </button>
+          <button class="btn btn-sm color-option" data-color="#ffa500">
+            ส้มสด
+          </button>
+
+          <!-- สีแดงและชมพู -->
+          <button class="btn btn-sm color-option" data-color="#e74c3c">
+            แดง
+          </button>
+          <button class="btn btn-sm color-option" data-color="#ff69b4">
+            ชมพู
+          </button>
+          <button class="btn btn-sm color-option" data-color="#dc143c">
+            แดงคริมสัน
+          </button>
+
+          <!-- สีม่วง -->
+          <button class="btn btn-sm color-option" data-color="#9b59b6">
+            ม่วง
+          </button>
+          <button class="btn btn-sm color-option" data-color="#6a5acd">
+            ม่วงสเลท
+          </button>
+          <button class="btn btn-sm color-option" data-color="#8e44ad">
+            ม่วงไวโอเล็ต
+          </button>
+        </div>
+      </div>
+
+      <div class="d-grid gap-2">
+        <button class="btn btn-primary" id="saveSettings">
+          <i class="bi bi-check-lg me-2"></i> บันทึกการตั้งค่า
+        </button>
+        <button class="btn btn-outline-secondary" id="resetSettings">
+          <i class="bi bi-arrow-clockwise me-2"></i> รีเซ็ตเป็นค่าเริ่มต้น
+        </button>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark py-4 mt-5">
+      <div class="container text-center">
+        <p class="mb-0 text-white">
+          &copy;
+          <script>
+            document.write(new Date().getFullYear());
+          </script>
+          Sumett Ampornsak. All rights reserved.
+        </p>
+      </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- SweetAlert2 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+      // Initialize AOS
+      AOS.init({
+        duration: 800,
+        once: true,
+      });
+
+      // DOM Elements
+      const numberCountSelect = document.getElementById("numberCount");
+      const numberInputsContainer = document.getElementById("numberInputs");
+      const calculateBtn = document.getElementById("calculateBtn");
+      const resultSection = document.getElementById("resultSection");
+      const gcdResult = document.getElementById("gcdResult");
+      const stepsContainer = document.getElementById("stepsContainer");
+      const settingsBtn = document.getElementById("settingsBtn");
+      const settingsPanel = document.getElementById("settingsPanel");
+      const settingsOverlay = document.getElementById("settingsOverlay");
+      const closeSettings = document.getElementById("closeSettings");
+      const saveSettingsBtn = document.getElementById("saveSettings");
+      const resetSettingsBtn = document.getElementById("resetSettings");
+      const fontFamilySelect = document.getElementById("fontFamily");
+      const fontSizeSelect = document.getElementById("fontSize");
+      const themeRadios = document.querySelectorAll('input[name="theme"]');
+      const colorOptions = document.querySelectorAll(".color-option");
+
+      // Initialize number inputs
+      function initializeNumberInputs() {
+        const count = parseInt(numberCountSelect.value);
+        let inputsHTML = "";
+
+        for (let i = 1; i <= count; i++) {
+          inputsHTML += `
+                    <div class="col-md-6 col-lg-3 mb-3" data-aos="fade-up" data-aos-delay="${
+                      i * 50
+                    }">
+                        <label class="form-label fw-bold">ตัวเลขที่ ${i}</label>
+                        <input type="number" class="form-control number-input" id="num${i}" min="1" value="${
+            i === 1 ? 0 : i === 2 ? 0 : i === 3 ? 0 : 0
+          }">
+                    </div>
+                `;
+        }
+
+        numberInputsContainer.innerHTML = inputsHTML;
+      }
+
+      // Calculate GCD using Euclidean algorithm
+      function calculateGCD(a, b) {
+        if (b === 0) return a;
+        return calculateGCD(b, a % b);
+      }
+
+      // Calculate GCD for multiple numbers
+      function calculateGCDMultiple(numbers) {
+        if (numbers.length === 0) return 0;
+        if (numbers.length === 1) return numbers[0];
+
+        let result = numbers[0];
+        for (let i = 1; i < numbers.length; i++) {
+          result = calculateGCD(result, numbers[i]);
+        }
+        return result;
+      }
+
+      // Generate steps for GCD calculation
+      function generateGCDSteps(numbers) {
+        const steps = [];
+        let currentNumbers = [...numbers];
+
+        steps.push(
+          `<div class="step-box">ตัวเลขทั้งหมด: <strong>${numbers.join(
+            ", "
+          )}</strong></div>`
+        );
+
+        // Find the smallest number
+        const minNumber = Math.min(...numbers);
+        steps.push(
+          `<div class="step-box">ตัวเลขที่น้อยที่สุดคือ <strong>${minNumber}</strong></div>`
+        );
+
+        // Check divisors
+        steps.push(
+          `<div class="step-box">ตรวจสอบตัวหารร่วมของ <strong>${numbers.join(
+            ", "
+          )}</strong></div>`
+        );
+
+        for (let divisor = minNumber; divisor >= 1; divisor--) {
+          const isDivisor = currentNumbers.every((num) => num % divisor === 0);
+
+          if (isDivisor) {
+            steps.push(
+              `<div class="step-box"><strong>${divisor}</strong> เป็นตัวหารร่วมของ ${numbers.join(
+                ", "
+              )}</div>`
+            );
+
+            if (divisor > 1) {
+              const dividedNumbers = currentNumbers.map((num) => num / divisor);
+              steps.push(
+                `<div class="step-box">นำ <strong>${divisor}</strong> ไปหารทุกตัวเลข: ${currentNumbers.join(
+                  ", "
+                )} ÷ ${divisor} = ${dividedNumbers.join(", ")}</div>`
+              );
+              currentNumbers = dividedNumbers;
+            } else {
+              steps.push(`<div class="step-box ">ไม่สามารถหารต่อได้</div>`);
+              break;
+            }
+          }
+        }
+
+        // Calculate final GCD
+        const gcd = calculateGCDMultiple(numbers);
+        steps.push(
+          `<div class="step-box fw-bold"><strong>ดังนั้น ห.ร.ม. ของ ${numbers.join(
+            ", "
+          )} คือ ${gcd}</strong></div>`
+        );
+
+        return steps;
+      }
+
+      // Handle calculate button click
+      calculateBtn.addEventListener("click", function () {
+        const count = parseInt(numberCountSelect.value);
+        const numbers = [];
+
+        // Get input values
+        for (let i = 1; i <= count; i++) {
+          const input = document.getElementById(`num${i}`);
+          const value = parseInt(input.value);
+
+          if (isNaN(value) || value < 1) {
+            Swal.fire({
+              icon: "error",
+              title: "ข้อมูลไม่ถูกต้อง",
+              text: `กรุณากรอกตัวเลขที่ถูกต้องสำหรับตัวเลขที่ ${i}`,
+              confirmButtonColor: "#4da6ff",
+            });
+            return;
+          }
+
+          numbers.push(value);
+        }
+
+        // Calculate GCD
+        const gcd = calculateGCDMultiple(numbers);
+        gcdResult.textContent = gcd;
+
+        // Generate and display steps
+        const steps = generateGCDSteps(numbers);
+        stepsContainer.innerHTML = steps.join("");
+
+        // Show result section
+        resultSection.classList.remove("d-none");
+
+        // Scroll to result
+        resultSection.scrollIntoView({ behavior: "smooth" });
+      });
+
+      // Settings functionality
+      settingsBtn.addEventListener("click", function () {
+        settingsPanel.classList.add("open");
+        settingsOverlay.classList.add("show");
+      });
+
+      closeSettings.addEventListener("click", function () {
+        settingsPanel.classList.remove("open");
+        settingsOverlay.classList.remove("show");
+      });
+
+      settingsOverlay.addEventListener("click", function () {
+        settingsPanel.classList.remove("open");
+        settingsOverlay.classList.remove("show");
+      });
+
+      // Color options
+      colorOptions.forEach((option) => {
+        option.addEventListener("click", function () {
+          colorOptions.forEach((opt) => opt.classList.remove("active"));
+          this.classList.add("active");
+        });
+      });
+
+      // Load saved settings
+      function loadSettings() {
+        const savedTheme = localStorage.getItem("theme") || "light";
+        const savedFontFamily =
+          localStorage.getItem("fontFamily") || "'Kanit', sans-serif";
+        const savedFontSize = localStorage.getItem("fontSize") || "16px";
+        const savedColor = localStorage.getItem("primaryColor") || "#4da6ff";
+
+        // Apply theme
+        document.querySelector(
+          `input[name="theme"][value="${savedTheme}"]`
+        ).checked = true;
+        applyTheme(savedTheme);
+
+        // Apply font family
+        fontFamilySelect.value = savedFontFamily;
+        document.body.style.fontFamily = savedFontFamily;
+
+        // Apply font size
+        fontSizeSelect.value = savedFontSize;
+        document.body.style.fontSize = savedFontSize;
+
+        // Apply color
+        document
+          .querySelector(`.color-option[data-color="${savedColor}"]`)
+          .classList.add("active");
+        applyColor(savedColor);
+      }
+
+      // Apply theme
+      function applyTheme(theme) {
+        if (theme === "dark") {
+          document.body.classList.remove("theme-light");
+          document.body.classList.add("theme-dark");
+          document.body.setAttribute("data-theme", "dark");
+        } else {
+          document.body.classList.remove("theme-dark");
+          document.body.classList.add("theme-light");
+          document.body.setAttribute("data-theme", "light");
+        }
+      }
+
+      // Apply color
+      function applyColor(color) {
+        document.documentElement.style.setProperty("--primary-color", color);
+
+        // Update button colors
+        const primaryButtons = document.querySelectorAll(".btn-primary");
+        primaryButtons.forEach((btn) => {
+          btn.style.backgroundColor = color;
+          btn.style.borderColor = color;
+        });
+
+        // Update navbar and card header
+        const navbars = document.querySelectorAll(".navbar, .card-header");
+        navbars.forEach((el) => {
+          el.style.backgroundColor = color;
+          el.style.borderColor = color;
+        });
+      }
+
+      // Save settings
+      saveSettingsBtn.addEventListener("click", function () {
+        const selectedTheme = document.querySelector(
+          'input[name="theme"]:checked'
+        ).value;
+        const selectedFontFamily = fontFamilySelect.value;
+        const selectedFontSize = fontSizeSelect.value;
+        const selectedColor = document
+          .querySelector(".color-option.active")
+          .getAttribute("data-color");
+
+        // Save to localStorage
+        localStorage.setItem("theme", selectedTheme);
+        localStorage.setItem("fontFamily", selectedFontFamily);
+        localStorage.setItem("fontSize", selectedFontSize);
+        localStorage.setItem("primaryColor", selectedColor);
+
+        // Apply settings
+        applyTheme(selectedTheme);
+        document.body.style.fontFamily = selectedFontFamily;
+        document.body.style.fontSize = selectedFontSize;
+        applyColor(selectedColor);
+
+        // Close settings panel
+        settingsPanel.classList.remove("open");
+        settingsOverlay.classList.remove("show");
+
+        // Show success message
+        Swal.fire({
+          icon: "success",
+          title: "บันทึกการตั้งค่าแล้ว",
+          text: "การตั้งค่าของคุณได้ถูกบันทึกเรียบร้อยแล้ว",
+          confirmButtonColor: selectedColor,
+          timer: 1500,
+        });
+      });
+
+      // Reset settings
+      resetSettingsBtn.addEventListener("click", function () {
+        Swal.fire({
+          title: "รีเซ็ตการตั้งค่า?",
+          text: "คุณต้องการรีเซ็ตการตั้งค่าทั้งหมดเป็นค่าเริ่มต้นหรือไม่?",
+          icon: "warning",
+          showCancelButton: true,
+          confirmButtonColor: "#4da6ff",
+          cancelButtonColor: "#6c757d",
+          confirmButtonText: "ใช่, รีเซ็ตเลย!",
+          cancelButtonText: "ยกเลิก",
+        }).then((result) => {
+          if (result.isConfirmed) {
+            localStorage.clear();
+            loadSettings();
+
+            Swal.fire({
+              icon: "success",
+              title: "รีเซ็ตแล้ว!",
+              text: "การตั้งค่าถูกรีเซ็ตเป็นค่าเริ่มต้นแล้ว",
+              confirmButtonColor: "#4da6ff",
+              timer: 1500,
+            });
+          }
+        });
+      });
+
+      // Initialize
+      document.addEventListener("DOMContentLoaded", function () {
+        initializeNumberInputs();
+        loadSettings();
+
+        // Update inputs when number count changes
+        numberCountSelect.addEventListener("change", initializeNumberInputs);
+      });
+    </script>
+  </body>
+</html>
